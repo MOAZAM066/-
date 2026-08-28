@@ -1,0 +1,213 @@
+!<DOCTYPE html>
+<html lang="sd">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Date 💕</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 420px;
+    width: 100%;
+    padding: 30px 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+  }
+  h1 {
+    font-size: 24px;
+    color: #d1477a;
+    margin-bottom: 6px;
+  }
+  p.sub {
+    color: #999;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .option-btn {
+    background: #fff0f3;
+    border: 2px solid #f8c8d4;
+    color: #b03060;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .option-btn:hover {
+    background: #d1477a;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .option-btn.selected {
+    background: #d1477a;
+    color: #fff;
+    border-color: #d1477a;
+  }
+  .emoji {
+    font-size: 22px;
+    margin-right: 8px;
+  }
+  .back-btn {
+    margin-top: 20px;
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .final {
+    display: none;
+  }
+  .final.show {
+    display: block;
+  }
+  .heart {
+    font-size: 48px;
+    margin-bottom: 10px;
+  }
+  .summary {
+    background: #fff0f3;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 20px 0;
+    color: #b03060;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .confirm-btn {
+    background: #d1477a;
+    color: #fff;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+  }
+  .confirm-btn:hover {
+    background: #b03060;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Screen 1: Cafe Selection -->
+  <div class="screen active" id="screen1">
+    <div class="heart">☕💕</div>
+    <h1>ڪافي وٺون؟</h1>
+    <p class="sub">هيٺ ڏنل مان ڪا هڪ جڳهه چونڊيو</p>
+    <div class="options" id="cafeOptions">
+      <button class="option-btn" data-cafe="Hik ba adhi"><span class="emoji">☕</span>Hik ba adhi</button>
+      <button class="option-btn" data-cafe="Chigpt"><span class="emoji">🍵</span>Chigpt</button>
+      <button class="option-btn" data-cafe="Bhariya"><span class="emoji">🥤</span>Bhariya</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Menu Selection -->
+  <div class="screen" id="screen2">
+    <div class="heart">🍽️</div>
+    <h1>ڇا کائڻو آهي؟</h1>
+    <p class="sub" id="cafeChosenText">تون منتخب ڪيل جڳهه: </p>
+    <div class="options" id="menuOptions">
+      <button class="option-btn" data-item="Chai ☕"><span class="emoji">☕</span>چانهه (Chai)</button>
+      <button class="option-btn" data-item="Burger 🍔"><span class="emoji">🍔</span>برگر (Burger)</button>
+      <button class="option-btn" data-item="Pizza 🍕"><span class="emoji">🍕</span>پزا (Pizza)</button>
+      <button class="option-btn" data-item="Fries 🍟"><span class="emoji">🍟</span>فرائيز (Fries)</button>
+      <button class="option-btn" data-item="Others 🍴"><span class="emoji">🍴</span>ٻيو ڪجهه (Others)</button>
+    </div>
+    <button class="back-btn" onclick="goBack()">⬅ واپس ڪافي چونڊڻ ڏانهن</button>
+  </div>
+
+  <!-- Screen 3: Day Selection -->
+  <div class="screen" id="screen3">
+    <div class="heart">📅💕</div>
+    <h1>ڪهڙي ڏينهن هلبو؟</h1>
+    <p class="sub">ڏينهن چونڊيو</p>
+    <div class="options" id="dayOptions">
+      <button class="option-btn" data-day="اڄ (Today)"><span class="emoji">🌞</span>اڄ (Today)</button>
+      <button class="option-btn" data-day="سڀاڻي (Tomorrow)"><span class="emoji">🌅</span>سڀاڻي (Tomorrow)</button>
+      <button class="option-btn" data-day="جمعو (Friday)"><span class="emoji">🕌</span>جمعو (Friday)</button>
+      <button class="option-btn" data-day="ڇنڇر (Saturday)"><span class="emoji">🎈</span>ڇنڇر (Saturday)</button>
+      <button class="option-btn" data-day="آچر (Sunday)"><span class="emoji">☀️</span>آچر (Sunday)</button>
+    </div>
+    <button class="back-btn" onclick="showScreen('screen2')">⬅ واپس مينيو ڏانهن</button>
+  </div>
+
+  <!-- Screen 4: Final Confirmation -->
+  <div class="screen" id="screen4">
+    <div class="heart">🎉💖</div>
+    <h1>تيار آهي!</h1>
+    <div class="summary" id="finalSummary"></div>
+    <button class="confirm-btn" onclick="restart()">ٻيهر منتخب ڪريو 🔄</button>
+  </div>
+
+</div>
+
+<script>
+  let chosenCafe = "";
+  let chosenItem = "";
+  let chosenDay = "";
+
+  document.getElementById('cafeOptions').addEventListener('click', function(e) {
+    const btn = e.target.closest('.option-btn');
+    if (!btn) return;
+    chosenCafe = btn.getAttribute('data-cafe');
+    document.getElementById('cafeChosenText').textContent = "تون منتخب ڪيل جڳهه: " + chosenCafe;
+    showScreen('screen2');
+  });
+
+  document.getElementById('menuOptions').addEventListener('click', function(e) {
+    const btn = e.target.closest('.option-btn');
+    if (!btn) return;
+    chosenItem = btn.getAttribute('data-item');
+    showScreen('screen3');
+  });
+
+  document.getElementById('dayOptions').addEventListener('click', function(e) {
+    const btn = e.target.closest('.option-btn');
+    if (!btn) return;
+    chosenDay = btn.getAttribute('data-day');
+    document.getElementById('finalSummary').innerHTML =
+      "📍 جڳهه: <b>" + chosenCafe + "</b><br><br>🍽️ کائبو: <b>" + chosenItem + "</b><br><br>📅 ڏينهن: <b>" + chosenDay + "</b>";
+    showScreen('screen4');
+  });
+
+  function goBack() {
+    showScreen('screen1');
+  }
+
+  function restart() {
+    showScreen('screen1');
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
